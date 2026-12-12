@@ -1,0 +1,127 @@
+<h4>ALMACÉN CENTRAL　 /　 SUPERVISIÓN</h4>
+<div class="row">
+  <h1>{{title}}</h1>
+  @if(page===0){<button (click)="edit()">＋ Nuevo Producto</button>}
+  @if(page===2){<button (click)="add()">＋ Nuevo proveedor</button>}
+</div>
+@if(error){
+<p role="alert">{{error}}</p>
+} @if(loading){<mat-progress-bar mode="indeterminate" />} @if(page===0){
+<div class="cards">
+  <section>Productos encontrados<strong>{{table.data.length}}</strong></section>
+  <section>Stock normal<strong>{{table.data.length-critical}}</strong></section>
+  <section>
+    Para reponer<strong style="color: #b23440">{{critical}}</strong>
+  </section>
+</div>
+<div class="box">
+  <div class="filters">
+    <input placeholder="Buscar por nombre, SKU o barras" [formControl]="term" />
+    <select [formControl]="cat">
+      <option value="">Todas las categorías</option>
+      @for(c of cats;track c){
+      <option>{{c}}</option>
+      }
+    </select>
+    <mat-slide-toggle [formControl]="crit">Solo stock crítico</mat-slide-toggle>
+    <button class="light" (click)="refresh.next()">Actualizar</button>
+  </div>
+  <div class="scroll">
+    <table mat-table [dataSource]="table">
+      @for(col of cols;track col){
+      <ng-container [matColumnDef]="col"
+        ><th mat-header-cell *matHeaderCellDef>{{col}}</th>
+        <td mat-cell *matCellDef="let p">
+          @switch(col){ @case('Producto'){<b>{{p.nombre}}</b>
+          <div class="sub">{{p.sku}} · {{p.lote}}</div>
+          } @case('Categoría'){ {{p.categoria}} } @case('Venta'){S/
+          {{p.precioVenta|number:'1.2-2'}}} @case('Mínimo'){ {{p.stockMinimo}} }
+          @case('Stock'){<b>{{p.stockActual}}</b>} @case('Estado'){<span
+            [class.red]="p.stockActual<=p.stockMinimo"
+            >{{p.stockActual<=p.stockMinimo?'Crítico':'Normal'}}</span
+          >} @default{<button class="link" (click)="edit(p)">Editar</button
+          ><button class="link" (click)="move(p,'Entrada')">Entrada</button
+          ><button class="link" (click)="move(p,'Salida')">Salida</button
+          ><button class="link danger" (click)="remove(p)">Baja</button>} }
+        </td></ng-container
+      >}
+      <tr mat-header-row *matHeaderRowDef="cols"></tr>
+      <tr mat-row *matRowDef="let row; columns:cols"></tr>
+      <tr *matNoDataRow>
+        <td colspan="7">{{loading?'Buscando…':'Sin resultados'}}</td>
+      </tr>
+    </table>
+  </div>
+  <mat-paginator [pageSize]="5" [pageSizeOptions]="[5,10,25]" />
+</div>
+} @if(page===1){
+<div class="box scroll">
+  <table>
+    <tr>
+      <th>N.º</th>
+      <th>Registro local</th>
+      <th>SKU / lote</th>
+      <th>Autor</th>
+      <th>Tipo</th>
+      <th>Variación</th>
+      <th>Control</th>
+    </tr>
+    @for(m of history;track m.id){
+    <tr>
+      <td>{{m.id}}</td>
+      <td>{{m.fecha|date:'dd/MM/yy HH:mm:ss'}}</td>
+      <td>{{m.sku}} / {{m.lote}}</td>
+      <td>{{m.autor}}</td>
+      <td>
+        {{m.tipo}} {{m.tipo==='Conteo'?m.cantidad:''}}
+        {{m.referencia?'#'+m.referencia:''}}
+      </td>
+      <td>{{m.delta}}</td>
+      <td>
+        @if(adjusted(m)){Compensado}@else if(m.delta&&m.tipo!=='Ajuste'){<button
+          class="link"
+          (click)="inverse(m)"
+        >
+          Aprobar inverso</button
+        >}
+      </td>
+    </tr>
+    }
+  </table>
+</div>
+} @if(page===2){@for(n of providers;track n){
+<section>{{n}}</section>
+}} @if(page===3){
+<div class="cards">
+  @for(k of ['costoCompra','precioVenta'];track k){
+  <section>
+    {{k==='costoCompra'?'Costo del inventario':'Venta potencial'}}<strong
+      >S/ {{total(k)|number:'1.2-2'}}</strong
+    >
+  </section>
+  }
+  <section>
+    Margen potencial<strong
+      >S/ {{total('precioVenta')-total('costoCompra')|number:'1.2-2'}}</strong
+    >
+  </section>
+</div>
+<div class="box scroll">
+  <table>
+    <tr>
+      <th>Producto</th>
+      <th>Unidades</th>
+      <th>Costo total</th>
+      <th>Venta potencial</th>
+    </tr>
+    @for(p of table.data;track p.id){
+    <tr>
+      <td>{{p.nombre}}</td>
+      <td>{{p.stockActual}}</td>
+      <td>S/ {{p.stockActual*p.costoCompra|number:'1.2-2'}}</td>
+      <td>S/ {{p.stockActual*p.precioVenta|number:'1.2-2'}}</td>
+    </tr>
+    }
+  </table>
+</div>
+}

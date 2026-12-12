@@ -1,0 +1,3 @@
+OK permisos, duplicados, saldo derivado y edición
+OK reintento único y dos salidas concurrentes: [ 200, 409 ]
+OK ajuste, baja, conservación de historial y escaneo acumulado

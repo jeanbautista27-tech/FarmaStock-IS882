@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "allowJs": false, "types": ["jasmine"] },
+  "files": [],
+  "include": ["src/**/*.spec.ts"]
+}

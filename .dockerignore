@@ -1,0 +1,16 @@
+node_modules
+dist
+.angular
+.git
+movil
+api
+.github
+*.log
+demo
+
+.env
+.env.*
+*.pem
+*.key
+coverage
+

@@ -1,0 +1,16 @@
+﻿services:
+  api:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./api:/app/api
+      - ./shared:/app/shared:ro
+    command: node api/server.cjs
+    ports:
+      - "3000:3000"
+  web:
+    build: .
+    ports:
+      - "4500:80"
+    depends_on:
+      - api
