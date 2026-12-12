@@ -1,3 +1,5 @@
+[![Validar FarmaStock](https://github.com/jeanbautista27-tech/FarmaStock-IS882/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/jeanbautista27-tech/FarmaStock-IS882/actions/workflows/ci-cd.yml)
+
 # FarmaStock | IS-882 · Laboratorio 14
 
 ## Demostración rápida en Windows
@@ -46,3 +48,6 @@ Cada push y pull_request hacia main ejecuta tres jobs encadenados: test (npm ci,
 
 ## Seguridad y dependencias
 Las claves super14 y oper14 son exclusivamente datos de demostración. No incluir credenciales reales en Git. La auditoría local de dependencias web reportó 61 vulnerabilidades (2 bajas, 39 moderadas, 17 altas, 3 críticas); requieren revisión separada sin aplicar actualizaciones incompatibles automáticamente.
+
+
+Clonación: `git clone https://github.com/jeanbautista27-tech/FarmaStock-IS882.git` y `cd FarmaStock-IS882`.
